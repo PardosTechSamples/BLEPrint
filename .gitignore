@@ -9,3 +9,9 @@ dist/
 
 # Rendered icon intermediates are fine to keep; raw iconset is not
 assets/logo.iconset/
+
+# ---- macOS (Swift) app ----
+macos/.build/
+macos/.swiftpm/
+macos/dist/
+macos/scripts/*_log.txt

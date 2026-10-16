@@ -24,11 +24,21 @@ Open-source desktop tool to print labels on the **Nelko® P21** and the
 
 | Printer | Detected by | Language | Continuous print |
 |---|---|---|---|
-| Nelko P21 | MAC prefix `BE:C0:11`, name `P21…`, service `FF00` | TSPL text over BLE | off (untested) |
-| Supvan E10 / T10 | OUI `A4:93:40` (Beijing Supvan), name `T0xxx…`, service `E0FF…` | `7E 5A` frames + LZMA bitmaps | on |
+| Nelko P21 | MAC prefix `BE:C0:11`, name `P21…`, service `FF00` | TSPL text over BLE, 96-dot (12 mm) head | off (untested) |
+| Supvan E10 / T10 | OUI `A4:93:40` (Beijing Supvan), name `T0xxx…`, service `E0FF…` | `7E 5A` frames + LZMA bitmaps, 96-dot head | on |
 
 macOS never shows a device's MAC address, but both printers advertise their own MAC in the
 last 6 bytes of their manufacturer data, so OUI detection works on macOS as well as Windows.
+
+## Two versions
+
+| | Platforms | How to get it |
+|---|---|---|
+| **BLEPrint for macOS** (native, Swift) | macOS 13+ | `macos/` — build with `macos/scripts/build_app.sh`, see [macos/README.md](macos/README.md) |
+| **BLEPrint** (Python + Qt) | Windows, Linux, macOS | run from source, below |
+
+Both have the same features, and the Mac app's printer encoders are checked byte-for-byte against the
+Python ones.
 
 ## Install
 
