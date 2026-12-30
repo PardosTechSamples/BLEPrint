@@ -43,7 +43,7 @@ def _font_for(text, max_w, max_h, d):
         try:
             for size in range(max_h * 2, 6, -1):
                 f = ImageFont.truetype(path, size)
-                l, t, r, b = d.multiline_textbbox((0, 0), text, font=f)
+                l, t, r, b = d.multiline_textbbox((0, 0), text, font=f, align="center")
                 if r - l <= max_w and b - t <= max_h:
                     return f
             return None
@@ -68,7 +68,7 @@ def render_qr_label(text: str, height: int, width: int | None = None, margin: in
         if room > 16:
             txt_font = _font_for(text, room, height - 4, probe)
             if txt_font:
-                txt_box = probe.multiline_textbbox((0, 0), text, font=txt_font)
+                txt_box = probe.multiline_textbbox((0, 0), text, font=txt_font, align="center")
     content_w = qr.width + (gap + int(math.ceil(txt_box[2] - txt_box[0])) if txt_box else 0)
     w = content_w + 2 * margin if width is None else max(width, 8)
     img = Image.new("L", (w, height), 255)
@@ -77,5 +77,5 @@ def render_qr_label(text: str, height: int, width: int | None = None, margin: in
     if txt_box:
         l, t, r, b = txt_box
         ImageDraw.Draw(img).multiline_text(
-            (x0 + qr.width + gap - l, (height - (b - t)) // 2 - t), text, font=txt_font, fill=0)
+            (x0 + qr.width + gap - l, (height - (b - t)) // 2 - t), text, font=txt_font, fill=0, align="center")
     return img
